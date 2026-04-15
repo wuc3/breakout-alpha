@@ -74,21 +74,21 @@ Sharpe ratios are positive across **all 6 parameter combinations**, indicating t
 
 ### Signal 1 — Range Position (Breakout Only)
 
-$$\text{range\_pos}_{i,t} = \frac{P_{i,t} - L_{i,t-1}^{(20)}}{H_{i,t-1}^{(20)} - L_{i,t-1}^{(20)}}$$
+![signal1 formula](outputs/figures/formula_signal1.png)
 
-where $H$ and $L$ are the rolling 20-day high and low computed over the **past** window only (no look-ahead). Values near 0 indicate the price is near the lower bound of its recent range.
+where H and L are the rolling 20-day high and low computed over the **past** window only (no look-ahead). Values near 0 indicate the price is near the lower bound of its recent range.
 
 ### Signal 2 — Volume-Confirmed Signal
 
-$$\text{signal2}_{i,t} = \text{range\_pos}_{i,t} \times \text{clip}\!\left(\frac{V_{i,t}}{\bar{V}_{i,t-20:t-1}},\ 0.2,\ 5\right)$$
+![signal2 formula](outputs/figures/formula_signal2.png)
 
 Volume ratio clipped to [0.2, 5] to prevent extreme values from dominating.
 
 ### Signal 3 — Volatility-Filtered Signal
 
-$$\text{signal3}_{i,t} = \begin{cases} \text{range\_pos}_{i,t} & \text{if } \sigma_{i,t} \leq \tilde{\sigma}_i \\ \text{NaN} & \text{otherwise} \end{cases}$$
+![signal3 formula](outputs/figures/formula_signal3.png)
 
-where $\sigma_{i,t} = \text{std}(r_{i,t-20:t-1})$ and $\tilde{\sigma}_i$ is the stock's sample-median volatility. Only trades when the regime is relatively calm.
+where σ is the rolling 20-day return std and σ̃ is the stock's sample-median volatility. Only trades when the regime is relatively calm.
 
 ---
 
@@ -194,9 +194,9 @@ One core hypothesis (range position) with two natural extensions (volume, volati
 
 **Forward return construction:**
 
-$$y_{i,t}^{(h)} = \frac{P_{i,t+h} - P_{i,t+1}}{P_{i,t+1}}$$
+![forward return formula](outputs/figures/formula_fwd_ret.png)
 
-Entry at $t+1$ (next open) prevents look-ahead bias from same-day signal-to-return contamination.
+Entry at t+1 (next open) prevents look-ahead bias from same-day signal-to-return contamination.
 
 ---
 
@@ -209,3 +209,4 @@ Entry at $t+1$ (next open) prevents look-ahead bias from same-day signal-to-retu
 - Long-short backtesting with transaction cost modelling
 - Robustness checks (parameter sensitivity, regime analysis)
 - Empirical hypothesis testing — adapting conclusions to what the data shows
+
