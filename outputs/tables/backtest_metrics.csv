@@ -1,4 +1,0 @@
-Label,Ann. Return (%),Ann. Vol (%),Sharpe Ratio,Max Drawdown (%),t-stat,p-value,N (days)
-Signal 1: Breakout Only,6.17,7.88,0.784,-17.86,2.056,0.0399,1735
-Signal 2: Breakout + Volume,5.83,7.64,0.763,-19.16,2.002,0.0455,1735
-Signal 3: Breakout + Vol Filter,2.7,6.65,0.407,-16.69,1.03,0.3033,1616
